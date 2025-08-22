@@ -1,70 +1,120 @@
-# Getting Started with Create React App
+///////////////////Sistema de Reservas para Clínica Dental//////////////////////////////////
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este proyecto es una Single Page Application (SPA) desarrollada como parte del examen final del curso de Desarrollo de Aplicaciones Web. La aplicación permite a los usuarios ver los servicios de una clínica dental, agendar citas y a los administradores gestionar los servicios y las reservas a través de un panel protegido.
 
-## Available Scripts
+--------------Características---------------
 
-In the project directory, you can run:
+Interfaz Pública:
+Visualización de servicios odontológicos.
+Formulario para agendar nuevas reservas.
+Verificación de disponibilidad de horarios en tiempo real para evitar conflictos.
 
-### `npm start`
+------------Panel de Administración:-------------------------
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Inicio de sesión seguro con autenticación basada en Tokens (JWT).
+Gestión de Reservas: Visualizar todas las citas, cambiar su estado (pendiente, confirmada, cancelada) y eliminarlas.
+Gestión de Servicios: Crear, editar y eliminar los servicios ofrecidos por la clínica.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+------------Tecnología:----------------------
 
-### `npm test`
+Backend RESTful construido con Node.js y Express.
+Base de datos relacional con MySQL.
+Frontend moderno y reactivo construido con React.
+Diseño responsive implementado con Bootstrap.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+--------------Stack de Tecnologías--------------------
+*****Frontend:*******
 
-### `npm run build`
+React
+React Router
+Bootstrap
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+*****Backend:******
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Node.js
+Express
+MySQL2 (Driver de MySQL)
+JSON Web Token (JWT) para autenticación
+Bcrypt.js para hashing de contraseñas
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+-----------------Requisitos Previos-----------------------
 
-### `npm run eject`
+Asegúrate de tener instalado el siguiente software en tu sistema:
+Node.js (versión 18 o superior recomendada)
+MySQL (o un gestor de base de datos compatible como MariaDB)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+------------Instalación y Puesta en Marcha----------------
+Sigue estos pasos para configurar y ejecutar el proyecto en tu entorno local.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. Clonar el Repositorio
+git clone https://github.com/Martiuus/sistema-reservas-odontologicas
+cd sistema-reservas-odontologicas
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+2. Configurar el Backend (/server)
+Navega a la carpeta del servidor e instala las dependencias:
 
-## Learn More
+cd server
+npm install
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Crea la Base de Datos:
+Abre tu cliente de MySQL y ejecuta la siguiente consulta para crear la base de datos:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+CREATE DATABASE IF NOT EXISTS odontologia_db;
 
-### Code Splitting
+Configura las Variables de Entorno:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Crea una copia del archivo .env.example y renómbrala a .env.
 
-### Analyzing the Bundle Size
+Abre el archivo .env y completa las credenciales de tu base de datos MySQL.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+PORT=4000
+MYSQL_HOST=127.0.0.1
+MYSQL_USER=root
+MYSQL_PASSWORD=tu_contraseña_de_mysql
+MYSQL_DB=odontologia_db
+JWT_SECRET=UN_SECRETO_MUY_DIFICIL_DE_ADIVINAR
 
-### Making a Progressive Web App
+Ejecuta las Migraciones (Crear Tablas):
+Abre tu cliente de MySQL, selecciona la base de datos odontologia_db y ejecuta el contenido del archivo server/db/schema.sql para crear las tablas users, services y reservations.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+3. Configurar el Frontend (/client)
+Abre una nueva terminal y navega a la carpeta del cliente para instalar sus dependencias:
 
-### Advanced Configuration
+cd client
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Uso
+Para ejecutar la aplicación, necesitarás tener dos terminales abiertas simultáneamente.
 
-### Deployment
+Iniciar el Servidor (Backend):
+En la terminal ubicada en la carpeta /server, ejecuta:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+npm run dev
 
-### `npm run build` fails to minify
+El servidor estará corriendo en http://localhost:4000.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Iniciar la Aplicación (Frontend):
+En la terminal ubicada en la carpeta /client, ejecuta:
+
+npm start
+
+La aplicación se abrirá automáticamente en tu navegador en http://localhost:3000.
+
+Poblar la Base de Datos (Seed)
+Para cargar datos de ejemplo (servicios y un usuario administrador), puedes usar el script de "seed".
+
+Asegúrate de que el archivo server/seed.json exista.
+
+En la terminal del servidor (/server), ejecuta:
+
+npm run seed
+
+Esto limpiará las tablas y las poblará con los datos del archivo JSON.
+
+Usuario Demo
+Después de ejecutar el seed, puedes usar las siguientes credenciales para acceder al panel de administración:
+
+Email: admin@clinicadental.com
+
+Contraseña: password123
